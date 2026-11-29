@@ -8,14 +8,14 @@ const multiplyValue = (value: number, multiplier?: number) => {
 
 const processInput = (value: string | number | boolean) => {
   if (typeof value === "string") {
-    return `"${value.trim().toLowerCase()}"`;
+    return `${value.trim().toLowerCase()}`;
   } else if (typeof value === "number") {
     return value * 10;
   } else {
     if (value === true) {
-      return `"Active"`;
+      return "Active";
     } else {
-      return `"Inactive"`;
+      return "Inactive";
     }
   }
 };
@@ -26,9 +26,9 @@ const formatCoordinate = (
     longitude: number,
     locationName: string,
   ],
-) => {
+): string => {
   const [latitude, longitude, locationName] = coordinate;
-  return `"Location: ${locationName} (${latitude}, ${longitude})"`;
+  return `Location: ${locationName} (${latitude}, ${longitude})`;
 };
 
 const concatenateArrays = <T>(...arrays: T[][]): T[] => {
@@ -62,7 +62,7 @@ class Employee {
     this.baseSalary = baseSalary;
   }
   getDetails(): number | string {
-    return `"Employee: ${this.name}, Base Salary: ${this.baseSalary}"`;
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
   }
 }
 class Manager extends Employee {
@@ -72,7 +72,7 @@ class Manager extends Employee {
     this.department = department;
   }
   getRoleInfo(): string {
-    return `"Manager of ${this.department}: ${this.name}"`;
+    return `Manager of ${this.department}: ${this.name}`;
   }
 }
 
